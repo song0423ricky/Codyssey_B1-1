@@ -1,0 +1,143 @@
+<!DOCTYPE html> <!-- !->브라우저에게 특별한 지시,DOCTYPE-> 문서타입 선언,그게 html임 -->
+<html lang="ko"> <!-- html문서타입 루트로 태그 시작, 언어는 한국어  -->
+<head> <!-- 페이지의 설정, 여기 내용은 화면 본문에 안보임-->
+  <meta charset="UTF-8"> <!-- meta -> 문서 정보 적는 태그, charset-> 글자를 저장 규칙, UTF-8-> 한글+글자담기 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <!--  meta태그의 name->viewport(실제 보는 페이지),페이지 폭 ->기기의 화면 폭(device-width), 처음 확대 비율 -> 1배 -->
+  <meta name="description" content="SONG YEONWOO의 포트폴리오"> <!-- 이 페이지를 소개하는 한 문장 -->
+  <title>SONG YEONWOO | 포트폴리오</title> <!-- 브라우저 탭에 보이는 제목, | 는 이름과 설명을 나누려고 넣은 글자 -->
+  <link rel="stylesheet" href="css/style.css"> 
+  <!-- CSS 파일을 연결함, rel="stylesheet"는 "이 파일은 꾸미기 규칙"이라는 뜻이고, href는 파일의 위치, 
+   이 줄의 경로가 틀리면 꾸미기가 전혀 적용되지 않음 -->
+  <script src="js/main.js" defer></script> 
+  <!-- JavaScript 파일을 연결함, defer는 "HTML을 끝까지 읽은 뒤에 실행해"라는 뜻,먼저 버튼 찾으면 오류발생 -->
+</head>
+
+<body> <!-- 여기부터 화면에 실제로 보이는 내용 / class -> 태그에 이름 붙이고 같은 이름의 태그는 한번에 속성관리 가능 -->
+  <header class="header" id="header"> <!-- 페이지의 맨 위 영역, class는 CSS가 꾸밀 때, id는 JavaScript가 찾을 때 쓰려고 붙였음 -->
+    <nav class="nav" aria-label="주 메뉴"> 
+      <!-- nav는 navigation, 길 안내라는 뜻, 페이지 안을 이동하는 링크를 모음, aria-label은 화면 낭독기가 읽을 이름 -->
+      <a class="logo" href="#hero">SONG YEONWOO</a> 
+      <!-- a는 링크를 만드는 태그, href에는 이동할 곳을 적음, #hero처럼 #으로 시작하면 다른 사이트가 아니라 "이 페이지에서 id가 hero인 곳"으로 감, 
+       이런 링크를 앵커 링크라고 함 -->
+      <ul class="nav-menu" id="nav-menu"> <!-- ul은 unordered list, 순서 없는 목록, 메뉴는 비슷한 링크가 나열된 것이라 목록으로 묶음 -->
+        <li><a href="#about">About</a></li> 
+        <!-- li는 list item, 목록의 항목 하나로 항목 안에 링크를 넣었음, a -> 누르면 다른곳으로 이동하는 링크, href뒤에는 이동할 곳 id 적기
+          아래의 Skills, Projects, Contact 줄도 이동할 곳만 다르고 모양은 같음 -->
+        <li><a href="#skills">Skills</a></li>    
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="icon-button" id="theme-button" type="button">다크 모드</button> 
+      <!-- 누를 수 있는 버튼, 다크모드로 테마 바꾸는 버튼이라 id = 테마버튼
+       type="button"은 폼을 제출하지 않는 평범한 버튼이라는 뜻, 아직은 눌러도 반응이 없고 5단계에서 동작을 붙임, 버튼글자 -> 다크모드 -->
+      <button class="icon-button menu-button" id="menu-button" type="button"
+        aria-label="메뉴" aria-controls="nav-menu" aria-expanded="false">☰</button>
+         <!-- 휴대폰에서 메뉴를 여는 버튼, 줄 세 개(☰)가 햄버거처럼 생겨서 햄버거 버튼이라고 부름, 
+          class는 띄어쓰기로 나누어 여러 개를 붙일 수 있어서, 여기에는 icon-button과 menu-button 두 개가 붙었음,
+          aria -> 화면 낭독기 같은 보조 기술에게 이 요소가 무엇이고 지금 어떤 상태인지 설명, aria-expanded="false는 현제 확장이 안됬다는뜻
+           aria 속성은 차례대로 "이 버튼의 이름은 메뉴", "조작하는 대상은 nav-menu",
+            "지금은 닫혀 있음(false)"이라는 정보를 화면 낭독기에 알려 줌 -->
+    </nav>
+  </header>
+
+  <main> <!-- 페이지의 핵심 내용을 담음, 한 페이지에 하나만 씀 -->
+    <section class="hero" id="hero"> <!-- section은 주제 하나를 담는 구역, Hero는 접속하자마자 보이는 큰 첫 화면을 부르는 말 -->
+      <h1>안녕하세요, SONG YEONWOO입니다.</h1>
+       <!-- h는 heading, 제목, h1이 가장 크고 중요한 제목이며, 숫자가 커질수록 작은 제목이 됨, 글자를 키우려는 용도가 아니라 중요도의 순서로 씀 -->
+      <p class="hero-text" id="typing-text">웹의 기초를 직접 만들며 배우고 있습니다.</p> 
+      <!-- p는 paragraph, 문단, id인 typing-text는 9단계에서 글자가 한 글자씩 나타나는 효과를 넣을 때 씀 -->
+      <div class="hero-buttons"> <!-- div는 아무 뜻이 없는 상자, 버튼 두 개를 나란히 놓으려고 묶었음 -->
+        <a class="button" href="#projects">프로젝트 보기</a> 
+        <!-- 겉모습은 버튼이지만 하는 일은 이동이라서 button이 아닌 a 태그를 썼음, 이렇게 행동을 이끄는 버튼을 CTA(Call To Action) 버튼이라고 함 -->
+        <a class="button button-outline" href="#contact">연락하기</a>
+      </div>
+    </section>
+
+    <section class="section" id="about"> <!-- 메뉴의 #about(24번줄)이 도착하는 곳, 링크의 #about과 이 id="about"의 철자가 같아야 이동함 -->
+      <h2 class="reveal">About</h2> <!-- 두 번째로 큰 제목, reveal -> 5단계에서 스크롤하면 나타나는 효과를 넣으려고 미리 붙인 표시 -->
+      <div class="about-content reveal"> <!-- 사진과 소개 글을 한 묶음으로 만듦, 넓은 화면에서 둘을 나란히 놓을 때 필요함 -->
+        <img class="profile-image" src="images/profile.jpg" alt="SONG YEONWOO의 프로필 사진" width="240" height="240"> 
+        <!-- 사진을 넣는 태그, 안에 담을 글자가 없어서 닫는 태그 없음, src -> 사진의 위치, alt->사진을 볼 수 없을 때 대신 읽히는 설명, 
+         width와 height는 크기(px), alt에는 "이미지1"이 아니라 실제로 보이는 것을 적음 -->
+        <div class="about-text"> <!-- 소개 글 두 문단을 묶음 -->
+          <p>숭실대학교 AI소프트웨어학부에서 공부하고 있으며, 관심 있는 분야는 인공지능입니다. 지금은 다음 학기 복학을 준비하고 있습니다.</p>
+          <p>앞으로 인공지능을 활용한 웹 서비스를 만들어 보고 싶습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills"> <!-- Skills 메뉴 링크가 도착하는 기술 스택 구역 시작 태그-->
+      <h2 class="reveal">Skills</h2>
+      <ul class="skill-list reveal"> <!-- 기술 이름을 나열한 목록, 한 줄에 하나씩 li로 적고, 본인이 배운 기술로 자유롭게 넣거나 뺌 -->
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>Git</li>
+      </ul>
+    </section>
+
+    <section class="section" id="projects"> <!--모든 구역에 공통 꾸미기 이름표,  여백과 폭을 다른 구역과 똑같이 맞춤-->
+      <h2 class="reveal">Projects</h2> <!-- Projects 구역의 제목, 스크롤로 화면에 들어올 때 나타나는 효과 대상 -->
+      <div class="project-grid" id="project-grid" aria-live="polite"></div> 
+      <!-- 비어 있는 것이 맞음, 7단계에서 JavaScript가 GitHub 정보를 받아 여기에 카드를 넣음, 
+       aria-live="polite"는 내용이 바뀌면 화면 낭독기가 하던 말을 마친 뒤 알려 주라는 뜻 -->
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="reveal">Contact</h2> 
+      <!-- 문의 구역의 제목, h2 -> 두번쨰로 큰 제목, class="reveal" -> 5단계에서 스크롤하면 스르르 나타나는 효과, 
+       Contact는 화면에 실제로 보이는 글자 -->
+      <form class="contact-form reveal" id="contact-form" novalidate> 
+        <!-- form은 이름, 이메일 같은 입력 칸을 하나로 묶는 신청서, 
+        novalidate는 브라우저가 기본으로 띄우는 경고를 끔, 6단계에서 우리가 직접 오류 문구를 만들기 때문 -->
+        <div class="form-field"> <!-- 이름표, 입력 칸, 오류 자리를 한 세트로 묶음, 아래에 같은 세트가 세 번 나옴 -->
+          <label for="name">이름</label> <!-- 입력 칸의 이름표, for의 값과 아래 input의 id가 같으면 둘이 연결됨, 
+            연결되면 "이름"이라는 글자를 눌러도 칸에 커서가 생김 -->
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"> 
+          <!-- 한 줄을 입력하는 칸, id는 이름표와 연결할 때, name은 나중에 입력값을 꺼낼 때 씀,
+            type="text"는 일반 글자, autocomplete는 자동 완성에 쓸 정보의 종류, required는 꼭 써야 하는 칸,
+             aria-describedby는 오류 설명이 있는 곳의 id -->
+          <p class="error-message" id="name-error"></p> 
+          <!-- 지금은 비어 있음, 6단계에서 "이름을 입력해 주세요." 같은 문구가 여기에 들어감, 입력 칸 바로 아래라서 어디가 틀렸는지 알기 쉬움 -->
+        </div>
+        <div class="form-field">
+          <!-- 이름표, 입력 칸, 오류 자리를 한 세트로 묶는 상자, div는 아무 뜻 없이 묶기만 하는 태그, 
+           form-field는 "폼의 칸 하나"라는 뜻으로 우리가 지은 이름, 3단계 CSS에서 이 이름으로 세트 사이의 간격을 띄움, 
+           아래에 같은 세트가 세 번 나옴 -->
+          <label for="email">이메일</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"> 
+          <!-- 구조는 이름 칸과 같고 type만 email, 휴대폰에서 @가 있는 키보드가 나올 수 있음 -->
+          <p class="error-message" id="email-error"></p>
+          <!-- 이메일 칸의 오류 문구가 들어갈 빈자리,현제 비어 있어서 아무것도 안 보임, 
+           6단계에서 JavaScript가 "이메일을 입력해 주세요." 같은 문구를 여기에 넣음, 
+           error-message는 오류 문구 세 개가 함께 쓰는 이름이라 CSS로 한꺼번에 빨갛게 꾸밈, 
+           email-error는 이 자리 하나만 가리키는 이름이라 JavaScript가 정확히 찾아올 수 있음 -->
+        </div>
+        <div class="form-field"> 
+          <!-- 메시지 세트의 시작, 이름표와 여러 줄 입력 칸과 오류 자리를 한 상자로 묶음, 
+           이름 세트와 이메일 세트와 같은 class를 써서 똑같은 간격으로 꾸며짐 -->
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea> 
+          <!-- 여러 줄을 입력하는 칸, rows="5"는 다섯 줄 높이라는 뜻, input과 달리 닫는 태그가 필요함 -->
+          <p class="error-message" id="message-error"></p>
+        </div>
+        <button class="button" type="submit">보내기</button> <!-- submit은 제출이라는 뜻, 이 버튼을 누르면 폼에 "제출" 이벤트가 생김 -->
+        <p class="form-notice" id="form-notice" role="status"></p> 
+        <!-- 전송 결과를 보여 줄 빈자리, role="status" -> 이 문단의 역할이 상태 알림이라고 화면 낭독기에 알려 줌 -->
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"> <!-- 저작권과 소셜 링크가 있는 맨 아래 영역 -->
+    <p>&copy; 2026 SONG YEONWOO</p> <!-- &copy;는 화면에서 © 기호로 바뀜, 키보드로 치기 어려운 글자를 이렇게 &이름; 모양으로 적을 수 있음 -->
+    <ul class="social-links"> <!-- 소셜 링크 목록, 아래 줄의 주소는 https://로 시작하므로 페이지 안이 아니라 다른 사이트로 이동함 -->
+      <li><a href="https://github.com/song0423ricky">GitHub</a></li>
+    </ul>
+  </footer>
+
+  <button class="scroll-top-button" id="scroll-top-button" type="button" aria-label="맨 위로 이동">↑</button> 
+  <!-- 맨 위로 돌아가는 버튼, 화살표만 있으면 화면 낭독기가 뜻을 알기 어려워서 aria-label로 이름을 붙였음 -->
+</body>
+</html>
