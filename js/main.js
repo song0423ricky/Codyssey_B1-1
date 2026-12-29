@@ -123,7 +123,11 @@ const renderForm = () => { // 오류 상태를 보고 화면을 그리는 함수
   Object.entries(state.formErrors).forEach(([fieldName, errorText]) => { // 객체를 [이름, 값] 쌍의 배열로 바꿔 하나씩 꺼냄, 괄호 안의 [fieldName, errorText]는 두 값을 각각 변수로 받는 구조분해 할당
     const input = document.querySelector(`#${fieldName}`); // 템플릿 리터럴로 '#name' 같은 선택자를 만들어 입력 칸을 찾음
     const errorElement = document.querySelector(`#${fieldName}-error`); // 그 칸의 오류 문구 자리를 찾음, 예를 들면 #name-error
-    input.classList.toggle('invalid', errorText !== ''); // !==는 "같지 않다", 오류 문구가 비어 있지 않으면 invalid를 붙여 테두리를 붉게 함
+    if (errorText !== '') { // !==는 "같지 않다", 오류 문구가 비어 있지 않으면, 즉 오류가 있으면
+      input.classList.add('invalid'); // add는 class를 붙임, invalid가 붙으면 CSS 때문에 테두리가 붉어짐
+    } else { // else는 "그렇지 않으면", 즉 오류가 없으면
+      input.classList.remove('invalid'); // remove는 class를 뗌, 붉은 테두리가 원래대로 돌아옴
+    }
     errorElement.textContent = errorText; // 오류 문구를 화면에 넣음, 빈 문자열이면 문구가 사라짐
   });
   formNotice.textContent = state.formNotice; // 결과 문구도 상태에 맞게 바꿈
