@@ -1,10 +1,10 @@
 # SONG YEONWOO 포트폴리오
 
-저를 소개하는 반응형 웹페이지입니다. 외부 라이브러리 없이 HTML, CSS, JavaScript만으로 만들었습니다.
-사용자의 행동이 상태를 바꾸고, 바뀐 상태가 화면에 그려지는 흐름을 익히는 것이 목표였습니다.
+외부 라이브러리 없이 HTML, CSS, JavaScript만으로 만든 반응형 포트폴리오입니다. 
+화면의 현재 상태를 state 객체 한곳에 모아 두고, 사용자가 무언가를 하면 상태를 바꾼 다음 render 함수가 화면을 다시 그리는 구조로 만들었습니다. 
+GitHub API로 제 저장소를 불러와 카드로 보여 주고, 로딩, 성공, 에러, 빈 상태를 따로 표시합니다. GitHub Pages로 배포했습니다
 
 - 배포 URL: https://song0423ricky.github.io/Codyssey_B1-1/
-- 저장소 URL: https://github.com/song0423ricky/Codyssey_B1-1
 
 ## 스크린샷
 
