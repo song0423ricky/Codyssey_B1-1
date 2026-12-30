@@ -75,7 +75,7 @@ themeButton.addEventListener('click', () => { // 버튼이 클릭되기를 기�
 });
 
 state.theme = localStorage.getItem('theme') ?? 'light'; // 페이지를 열 때 저장된 값을 꺼냄, ??는 "왼쪽 값이 없으면 오른쪽 값을 써"라는 뜻, 처음 방문한 사람은 저장된 값이 없으므로 light가 됨
-renderTheme();
+renderTheme(); //-> 저장된 테마로 화면그리거, 이거없으면 다크태마 안생김  
 
 // ===== 5-6 스크롤 애니메이션 =====
 const revealObserver = new IntersectionObserver( // new는 새로 하나 만든다는 뜻, 안내원 역할을 할 감시자를 만듦
@@ -243,4 +243,4 @@ projectGrid.addEventListener('click', (event) => { // 다시 시도 버튼은 �
   }
 });
 
-loadProjects();
+loadProjects(); //loadProjects()를 불러 GitHub에 저장소 목록을 요청함, 페이지를 열자마자 실행되므로 이 줄은 맨 아래에 둠
