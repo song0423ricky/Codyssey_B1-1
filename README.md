@@ -5,7 +5,6 @@
 GitHub API로 제 저장소를 불러와 카드로 보여 주고, 로딩, 성공, 에러, 빈 상태를 따로 표시합니다. GitHub Pages로 배포했습니다
 
 - 배포 URL: https://song0423ricky.github.io/Codyssey_B1-1/
-- 저장소 URL: https://github.com/song0423ricky/Codyssey_B1-1
 
 ## 스크린샷
 
